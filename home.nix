@@ -65,6 +65,7 @@
         useConfigOnly = true;
       };
       init.defaultBranch = "main";
+      url."git@github.com:".insteadOf = "https://github.com/";
 
       core = {
         editor = "nano";
