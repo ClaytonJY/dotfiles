@@ -62,6 +62,9 @@
           system = "x86_64-linux";
           username = "claytonjy";
           homeDirectory = "/home/claytonjy";
+          extraModules = [
+            ({ pkgs, ... }: { home.packages = [ pkgs.codex ]; })
+          ];
         };
       };
     in

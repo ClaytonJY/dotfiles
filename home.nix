@@ -24,7 +24,6 @@
 
     gh
 
-    codex
     claude-code
 
     # modern shell tools

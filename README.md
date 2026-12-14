@@ -111,6 +111,11 @@ Font and launching the managed Fish as a login shell regardless of the account's
 login shell. Platform modules provide Linux GUI integration and the native macOS
 Ghostty package.
 
+On both laptops, install ChatGPT Desktop to provide the Codex CLI. Home Manager
+links the app's bundled launcher at `~/.local/bin/codex`, so updating ChatGPT
+also updates the terminal command. The headless `linux-vm` profile installs
+Codex from Nixpkgs.
+
 Each profile sets `home.username` and `home.homeDirectory` in `flake.nix`.
 Before switching on a machine with a different account name or home path, update
 that profile's values.
