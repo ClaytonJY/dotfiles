@@ -75,10 +75,12 @@
         "x86_64-linux" = {
           linux-laptop = homeConfigurations."linux-laptop".activationPackage;
           linux-vm = homeConfigurations."linux-vm".activationPackage;
+          codex-rules = import ./codex/check.nix homeConfigurations."linux-vm";
         };
 
         "aarch64-darwin" = {
           macbook = homeConfigurations.macbook.activationPackage;
+          codex-rules = import ./codex/check.nix homeConfigurations.macbook;
         };
       };
 

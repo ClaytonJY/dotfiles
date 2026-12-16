@@ -121,11 +121,12 @@ and Claude Code. Home Manager links this file at `~/.codex/AGENTS.md` and
 `~/.claude/CLAUDE.md`. The [root AGENTS.md](AGENTS.md) applies to this
 dotfiles repository only.
 
-Permissions stay separate. Home Manager links the three [Codex rules](codex/)
-under `~/.codex/rules/` and leaves Claude Code's `settings.json` alone.
-Before the first switch, review and back up any existing files at the link
-destinations. Keep private Codex rules in separately named files alongside
-the managed ones. Codex keeps interactive approvals in `default.rules`.
+Each switch copies `github-reads.rules`, `project-checks.rules`, and
+`write-prompts.rules` into `~/.codex/rules/` because [Codex skips symlinked
+rules](https://github.com/openai/codex/issues/32658). Edit the [sources](codex/)
+here. Back up any local changes to those three files before switching.
+Home Manager leaves separately named private rules, interactive approvals
+in `default.rules`, and Claude Code's `settings.json` alone.
 
 Each switch merges the workspace permissions into the writable
 `~/.codex/config.toml`, giving Codex write access to `~/.cache/uv`. Declared
@@ -412,7 +413,9 @@ The full suite checks Nix formatting, evaluates all supported systems with
 `nix flake check --all-systems --no-build`, then runs `nix flake check` to build
 the flake checks for the current host system. Home Manager activation packages
 are exposed as flake-native checks, so Linux hosts build the Linux profiles and
-Apple Silicon Macs build the `macbook` profile.
+Apple Silicon Macs build the `macbook` profile. The `codex-rules` check runs
+the rule installation step in a temporary home and verifies startup discovery
+with `codex debug prompt-input` from Nixpkgs.
 
 The automated hooks are intentionally repo-local. This avoids writing hk config
 into Home Manager-managed global Git config while still making checks automatic
