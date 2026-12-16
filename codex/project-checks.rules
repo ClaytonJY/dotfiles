@@ -1,0 +1,3 @@
+prefix_rule(pattern=["just", ["check", "fmt-check", "mypy", "test", "test-cov", "alembic-check"]], decision="allow")
+prefix_rule(pattern=["uv", "run", "pre-commit", "run"], decision="allow")
+prefix_rule(pattern=["uv", "run", ["--locked", "--frozen", "--no-sync"], "pre-commit", "run"], decision="allow")

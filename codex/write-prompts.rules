@@ -1,0 +1,7 @@
+prefix_rule(pattern=["git", "push"], decision="prompt")
+prefix_rule(pattern=["git", "worktree", ["add", "remove"]], decision="prompt")
+prefix_rule(pattern=["git", "switch", ["-c", "-C", "--create", "--force-create"]], decision="prompt")
+prefix_rule(pattern=["git", "checkout", ["-b", "-B"]], decision="prompt")
+prefix_rule(pattern=["gh", "pr", ["create", "comment", "review", "edit", "ready", "merge"]], decision="prompt")
+prefix_rule(pattern=["gh", "issue", ["create", "comment", "edit"]], decision="prompt")
+prefix_rule(pattern=["gh", "run", "rerun"], decision="prompt")

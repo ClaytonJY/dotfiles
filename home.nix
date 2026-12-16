@@ -2,6 +2,8 @@
 
 {
 
+  imports = [ ./codex ];
+
   # Set to the Home Manager release whose stateful defaults this config follows.
   # Do not bump casually; it gates file locations, formats, and other migrations.
   # See README.md before changing this for an existing machine.
@@ -23,8 +25,6 @@
     htop
 
     gh
-
-    claude-code
 
     # modern shell tools
     ripgrep # grep
@@ -53,6 +53,12 @@
     nixd # Editor language server; separate from the determinate-nixd daemon.
     nixfmt
   ];
+
+  programs.codex.context = ./agents/AGENTS.md;
+  programs.claude-code = {
+    enable = true;
+    context = ./agents/AGENTS.md;
+  };
 
   programs.git = {
     enable = true;

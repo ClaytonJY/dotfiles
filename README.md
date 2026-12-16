@@ -116,6 +116,27 @@ links the app's bundled launcher at `~/.local/bin/codex`, so updating ChatGPT
 also updates the terminal command. The headless `linux-vm` profile installs
 Codex from Nixpkgs.
 
+All profiles use [the same personal instructions](agents/AGENTS.md) for Codex
+and Claude Code. Home Manager links this file at `~/.codex/AGENTS.md` and
+`~/.claude/CLAUDE.md`. The [root AGENTS.md](AGENTS.md) applies to this
+dotfiles repository only.
+
+Permissions stay separate. Home Manager links the three [Codex rules](codex/)
+under `~/.codex/rules/` and leaves Claude Code's `settings.json` alone.
+Before the first switch, review and back up any existing files at the link
+destinations. Keep private Codex rules in separately named files alongside
+the managed ones. Codex keeps interactive approvals in `default.rules`.
+
+Each switch merges the workspace permissions into the writable
+`~/.codex/config.toml`, giving Codex write access to `~/.cache/uv`. Declared
+settings win on each switch. Removing a setting from Nix can leave its old
+value in the file.
+
+The [project check rules](codex/project-checks.rules) let selected `just`
+recipes and `uv run pre-commit run` execute outside the sandbox without a
+prompt. These prefixes apply in every checkout. Review the project's recipes
+and hooks before using them with untrusted code.
+
 Each profile sets `home.username` and `home.homeDirectory` in `flake.nix`.
 Before switching on a machine with a different account name or home path, update
 that profile's values.
