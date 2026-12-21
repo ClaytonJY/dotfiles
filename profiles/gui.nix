@@ -6,15 +6,6 @@
     nerd-fonts.fira-mono
   ];
 
-  home.file.".local/bin/codex".source = config.lib.file.mkOutOfStoreSymlink (
-    if pkgs.stdenv.hostPlatform.isDarwin then
-      "/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex"
-    else
-      "/usr/lib/chatgpt/resources/codex"
-  );
-
-  xdg.configFile."fish/completions/codex.fish".text = "codex completion fish | source";
-
   programs.ghostty = {
     enable = true;
     settings = {

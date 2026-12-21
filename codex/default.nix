@@ -1,4 +1,9 @@
-{ config, lib, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   rules = [
@@ -11,11 +16,11 @@ in
 {
   programs.codex = {
     enable = true;
-    # GUI profiles use the desktop app's CLI. The VM installs its own package.
-    package = null;
     mutableSettings = true;
 
     settings = {
+      # Nixpkgs ships the complete daemon package but disables auto-start by default.
+      features.daemon_auto_start = lib.mkIf pkgs.stdenv.hostPlatform.isLinux true;
       default_permissions = "workspace-with-uv";
       permissions.workspace-with-uv = {
         extends = ":workspace";

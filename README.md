@@ -111,10 +111,13 @@ Font and launching the managed Fish as a login shell regardless of the account's
 login shell. Platform modules provide Linux GUI integration and the native macOS
 Ghostty package.
 
-On both laptops, install ChatGPT Desktop to provide the Codex CLI. Home Manager
-links the app's bundled launcher at `~/.local/bin/codex`, so updating ChatGPT
-also updates the terminal command. The headless `linux-vm` profile installs
-Codex from Nixpkgs.
+Both Linux profiles install the Codex CLI and Fish completions from Nixpkgs
+and enable automatic startup of the shared Codex background server. ChatGPT
+Desktop is optional on Linux. Its bundled Linux executable lacks the package
+files the server needs.
+
+On macOS, install ChatGPT Desktop. Home Manager links its bundled CLI at
+`~/.local/bin/codex`, so updating ChatGPT also updates the terminal command.
 
 All profiles use [the same personal instructions](agents/AGENTS.md) for Codex
 and Claude Code. Home Manager links this file at `~/.codex/AGENTS.md` and
@@ -415,7 +418,8 @@ the flake checks for the current host system. Home Manager activation packages
 are exposed as flake-native checks, so Linux hosts build the Linux profiles and
 Apple Silicon Macs build the `macbook` profile. The `codex-rules` check runs
 the rule installation step in a temporary home and verifies startup discovery
-with `codex debug prompt-input` from Nixpkgs.
+with `codex debug prompt-input` from Nixpkgs. On Linux, `codex-daemon` runs
+the Nixpkgs test that starts and stops the packaged server in isolation.
 
 The automated hooks are intentionally repo-local. This avoids writing hk config
 into Home Manager-managed global Git config while still making checks automatic

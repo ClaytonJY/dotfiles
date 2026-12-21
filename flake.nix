@@ -62,9 +62,6 @@
           system = "x86_64-linux";
           username = "claytonjy";
           homeDirectory = "/home/claytonjy";
-          extraModules = [
-            ({ pkgs, ... }: { home.packages = [ pkgs.codex ]; })
-          ];
         };
       };
     in
@@ -75,6 +72,8 @@
         "x86_64-linux" = {
           linux-laptop = homeConfigurations."linux-laptop".activationPackage;
           linux-vm = homeConfigurations."linux-vm".activationPackage;
+          codex-daemon =
+            homeConfigurations."linux-laptop".config.programs.codex.package.tests.app-server-daemon;
           codex-rules = import ./codex/check.nix homeConfigurations."linux-vm";
         };
 
