@@ -12,4 +12,4 @@ You may post a mechanical CodeRabbit trigger such as `@coderabbitai full review`
 
 When available, prefer the GitHub integration for reading PR reviews, inline comments, review threads, CI logs, and files at a Git ref. Use dedicated `gh` read subcommands when convenient. Reserve `gh api` for queries those tools cannot answer.
 
-Run checks directly in the intended working directory. Capture their output directly when possible.
+Run read-only `gh` commands and project checks as standalone commands so existing approval rules can match them. Use the tool's working-directory parameter and capture stdout directly. Avoid shell redirection, command substitution, environment variable prefixes, and chaining unrelated commands. Use `gh`'s built-in `--json` and `--jq` flags for filtering. If output needs to be saved or processed further, do that in a separate step.
